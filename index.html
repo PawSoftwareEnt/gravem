@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravem — Tell everything which way is down</title>
+<meta name="description" content="Gravem — a puzzle-platformer in pixel art about local gravity, by Paw Software Entertainment. The Core has cracked: Pip can tell everything which way is down. Everything but himself.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gravem — Tell everything which way is down">
+<meta property="og:description" content="A puzzle-platformer in pixel art about local gravity, by Paw Software Entertainment. Free demo on itch.io.">
+<meta property="og:url" content="https://pawsoftwareent.github.io/gravem/">
+<meta property="og:image" content="https://pawsoftwareent.github.io/gravem/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d1e">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+  :root{
+    --bg:#0b0d1e; --bg2:#0f1428; --card:#141b33; --line:#26304f;
+    --text:#e8f4ff; --muted:#9aa9c8; --cyan:#5ce1e6; --cyan2:#2a8f9c; --warm:#f2c14e; --pink:#ff5d8f;
+    --pixel:Silkscreen,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{color:#fff}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+  img,video{max-width:100%}
+  .px{image-rendering:pixelated;image-rendering:crisp-edges}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(11,13,30,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand img{display:block;height:26px;width:auto}
+  .links{display:flex;gap:22px;align-items:center}
+  .links a{color:var(--muted);font-size:.92rem}
+  .links a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);padding:5px 12px;font:.78rem var(--pixel);cursor:pointer}
+  .lang button.on{background:var(--cyan);color:var(--bg)}
+  @media(max-width:700px){.links a{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero-art{position:absolute;inset:0}
+  .hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(rgba(11,13,30,.6) 0,rgba(11,13,30,.35) 35%,rgba(11,13,30,.55) 70%,var(--bg) 100%)}
+  .hero-inner{position:relative;z-index:2;padding:110px 20px 70px;max-width:860px}
+  .eyebrow{color:var(--muted);letter-spacing:.24em;font-size:.74rem;text-transform:uppercase}
+  h1{margin:22px auto 18px}
+  h1 img{display:block;width:min(600px,82vw);height:auto;margin:0 auto;filter:drop-shadow(0 6px 0 rgba(11,13,30,.6))}
+  .tag{font:clamp(.95rem,2.6vw,1.25rem)/1.5 var(--pixel);color:#fff;margin-bottom:10px;text-shadow:0 2px 0 var(--bg)}
+  .sub{max-width:620px;margin:0 auto 26px;color:#d6e2f5;text-shadow:0 1px 10px rgba(11,13,30,.9)}
+  .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:600;border:1px solid rgba(232,244,255,.35);color:var(--text);background:rgba(11,13,30,.55);transition:transform .15s,background .15s}
+  .btn.primary{background:var(--cyan);border-color:var(--cyan);color:var(--bg);box-shadow:0 0 26px rgba(92,225,230,.35)}
+  .btn:hover{transform:translateY(-1px);color:var(--text);background:rgba(38,48,79,.85)}
+  .btn.primary:hover{background:#8ff0f3;color:var(--bg)}
+  .status{display:inline-block;margin-top:22px;font:.72rem var(--pixel);color:var(--warm);border:1px solid rgba(242,193,78,.45);padding:5px 12px;border-radius:4px;background:rgba(11,13,30,.6)}
+
+  /* SECTIONS */
+  section{padding:96px 0}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font:clamp(1.5rem,3.6vw,2.1rem)/1.2 var(--pixel);margin-bottom:18px}
+  h2::after{content:"";display:block;width:56px;height:4px;margin-top:12px;background:var(--cyan)}
+  .lead{color:var(--muted);max-width:680px;font-size:1.05rem}
+  .lead em{color:var(--text);font-style:normal}
+
+  .story{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
+  .story p+p{margin-top:14px}
+  blockquote{margin-top:26px;padding:6px 0 6px 18px;border-left:4px solid var(--cyan);font:1.05rem/1.55 var(--pixel);color:var(--text)}
+  .frame{display:block;border-radius:6px;border:1px solid var(--line);background:var(--card);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .frame img{display:block;width:100%;height:auto}
+  @media(max-width:860px){.story{grid-template-columns:1fr;gap:32px}}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px}
+  .feat .n{font:1.3rem var(--pixel);color:var(--cyan);line-height:1;margin-bottom:12px}
+  .feat h3{font-size:1.05rem;margin-bottom:6px}
+  .feat p{color:var(--muted);font-size:.94rem}
+  .tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .tech span{border:1px solid var(--line);border-radius:4px;padding:6px 14px;font-size:.85rem;color:var(--muted)}
+
+  .video{margin-top:36px;aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);background:var(--card);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .video iframe,.video video{display:block;width:100%;height:100%;border:0;background:#000}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:20px}
+  .shot{display:block;aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .shot:hover img{transform:scale(1.03)}
+
+  .demo{margin-top:40px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warm);border-radius:6px;padding:24px 26px}
+  .demo h3{font:1.3rem var(--pixel)}
+  .demo p{color:var(--muted);font-size:.98rem}
+  .demo .btn{white-space:nowrap}
+  .demo .pill{white-space:nowrap;font:.72rem var(--pixel);color:var(--warm);border:1px solid rgba(242,193,78,.45);padding:4px 12px;border-radius:4px}
+  @media(max-width:860px){.demo{grid-template-columns:1fr;gap:12px}.demo .pill,.demo .btn{justify-self:start}}
+
+  /* STUDIO */
+  .studio{text-align:center}
+  .studio img{width:min(380px,80%);height:auto;border-radius:8px;margin:10px auto 22px;display:block}
+  .studio p{color:var(--muted);max-width:560px;margin:0 auto 24px}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+  .js .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.shot img,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Gravem"><img class="px" src="img/logo.png" width="600" height="172" alt="Gravem"></a>
+    <div class="links">
+      <a href="#story" data-i18n="nav.story">Story</a>
+      <a href="#game" data-i18n="nav.game">The game</a>
+      <a href="#media" data-i18n="nav.media">Media</a>
+      <a href="#studio" data-i18n="nav.studio">Studio</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" aria-pressed="true">EN</button><button data-lang="it" aria-pressed="false">IT</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-art"><img src="img/water.webp" srcset="img/water_960.webp 960w, img/water.webp 1920w" sizes="100vw" width="1920" height="1080" alt=""></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="eyebrow" data-i18n="hero.eyebrow">Paw Software Entertainment presents</div>
+    <h1><img class="px" src="img/logo.png" width="600" height="172" alt="Gravem"></h1>
+    <p class="tag" data-i18n="hero.tag">Tell everything which way is down.</p>
+    <p class="sub" data-i18n="hero.sub">A puzzle-platformer in pixel art about local gravity. The Core has cracked, and Pip's wrench can tell every boulder, every waterfall, every enemy which way is down. Everything but himself.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://pawsoftwareent.itch.io/gravem" target="_blank" rel="noopener" data-i18n="hero.demo">Play the free demo</a>
+      <a class="btn" href="#media" data-i18n="hero.cta">Watch the trailer</a>
+    </div>
+    <div class="status" data-i18n="hero.status">● In development — free demo on itch.io</div>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap story">
+    <div class="reveal">
+      <h2 data-i18n="story.title">The Story</h2>
+      <p class="lead" data-i18n="story.p1">Deep under the surface, a whole world was built around the Core: a colossal heart of gravity. One day, the Core cracked.</p>
+      <p class="lead" data-i18n="story.p2">Mountains began to fall into the sky. The seas pooled on the ceilings. Whole cities were left hanging in the dark. Pip, a small maintenance worker, was tightening a pipe when his wrench began to hum.</p>
+      <blockquote data-i18n="story.quote">He cannot walk on ceilings. But he can tell everything else which way is down.</blockquote>
+    </div>
+    <a class="frame reveal" href="img/ceiling.webp"><img src="img/ceiling_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="Pip on the ceiling of a room, in a field of bent gravity"></a>
+  </div>
+</section>
+
+<section id="game" class="alt">
+  <div class="wrap">
+    <h2 class="reveal" data-i18n="game.title">The Game</h2>
+    <p class="lead reveal" data-i18n="game.lead">One screen at a time, one tool: the wrench. Hold it and the world stands still; point a way, let go, and that is down - for the thing you took hold of.</p>
+    <div class="features">
+      <div class="feat reveal"><div class="n">01</div><h3 data-i18n="feat.1t">Bend gravity, not yourself</h3><p data-i18n="feat.1d">A boulder falls sideways and becomes a step. A waterfall falls up. A mite is pulled off the floor and onto the spikes. Pip stays on his feet.</p></div>
+      <div class="feat reveal"><div class="n">02</div><h3 data-i18n="feat.2t">Every room is a puzzle</h3><p data-i18n="feat.2d">Each screen is made by hand around one idea: a boulder that only stops against something, a plate only a mite can reach, a door you hold open with your own weight from the ceiling.</p></div>
+      <div class="feat reveal"><div class="n">03</div><h3 data-i18n="feat.3t">Send it back</h3><p data-i18n="feat.3d">Turrets fire slow bolts, and a bolt can be told which way is down too: back at the turret, round onto a target, down a chimney, into an eye.</p></div>
+      <div class="feat reveal"><div class="n">04</div><h3 data-i18n="feat.4t">A boss you never hit</h3><p data-i18n="feat.4d">The Keeper of the Works is a puzzle in three phases. Nothing you do hurts it: you turn its own bolts, your boulders and its own weight against it.</p></div>
+      <div class="feat reveal"><div class="n">05</div><h3 data-i18n="feat.5t">Shards of the Core</h3><p data-i18n="feat.5d">Splinters of the Core are hidden off the way: in rooms beside the path, behind the hardest puzzles, and one behind a wall that is not a wall.</p></div>
+      <div class="feat reveal"><div class="n">06</div><h3 data-i18n="feat.6t">Your way</h3><p data-i18n="feat.6d">In English and Italian, with keyboard or controller (the screen names the keys of the one in your hands), and, where nothing moves by itself, a key that takes back your last word.</p></div>
+    </div>
+    <div class="tech reveal"><span>Godot Engine</span><span data-i18n="tech.px">Pixel art</span><span>Windows · Linux · Browser</span><span data-i18n="tech.indie">Indie · Solo developer</span></div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <h2 class="reveal" data-i18n="media.title">Media</h2>
+    <p class="lead reveal" data-i18n="media.lead">The trailer and screenshots from the first chapter, The Works.</p>
+    <div class="video reveal" id="trailer">
+      <video controls preload="none" playsinline poster="img/keeper.webp">
+        <source data-en="video/gravem_trailer_en.mp4" data-it="video/gravem_trailer_it.mp4" src="video/gravem_trailer_en.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="shots">
+      <a class="shot reveal" href="img/boulder.webp"><img src="img/boulder_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="A boulder fallen sideways, now a step"></a>
+      <a class="shot reveal" href="img/water.webp"><img src="img/water_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="A current of water over a pit of crystal"></a>
+      <a class="shot reveal" href="img/raft.webp"><img src="img/raft_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="Pip riding a boulder"></a>
+      <a class="shot reveal" href="img/chimney.webp"><img src="img/chimney_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="A bolt sent down a chimney"></a>
+      <a class="shot reveal" href="img/tower.webp"><img src="img/tower_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="The tower of the Works"></a>
+      <a class="shot reveal" href="img/waterfall.webp"><img src="img/waterfall_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="A room of the Works"></a>
+      <a class="shot reveal" href="img/ceiling.webp"><img src="img/ceiling_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="Walking on the ceiling"></a>
+      <a class="shot reveal" href="img/keeper.webp"><img src="img/keeper_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="A bolt sent back into the Keeper's eye"></a>
+    </div>
+    <div class="demo reveal">
+      <span class="pill" data-i18n="demo.pill">● Free</span>
+      <div>
+        <h3 data-i18n="demo.title">The demo</h3>
+        <p data-i18n="demo.p">The whole first chapter, The Works: the rooms that teach the wrench, the Works themselves, and their Keeper. Play it in your browser, or download it for Windows and Linux. Tell us where you got stuck: every comment helps.</p>
+      </div>
+      <a class="btn primary" href="https://pawsoftwareent.itch.io/gravem" target="_blank" rel="noopener" data-i18n="demo.cta">Play on itch.io</a>
+    </div>
+  </div>
+</section>
+
+<section id="studio" class="alt studio">
+  <div class="wrap reveal">
+    <h2 style="display:inline-block" data-i18n="studio.title">The Studio</h2>
+    <img src="img/paw.webp" width="760" height="507" loading="lazy" decoding="async" alt="Paw Software Entertainment logo">
+    <p data-i18n="studio.p">Paw Software Entertainment is an independent game studio from Sicily. We make games with heart, one pixel — and one paw — at a time.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.youtube.com/@PawSoftwareEnt" target="_blank" rel="noopener">YouTube</a>
+      <a class="btn" href="https://pawsoftwareent.itch.io" target="_blank" rel="noopener">itch.io</a>
+      <a class="btn" href="https://github.com/PawSoftwareEnt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Paw Software Entertainment</span>
+    <span data-i18n="footer.made">Made with Godot</span>
+  </div>
+</footer>
+
+<script>
+// The YouTube trailer: put its id here once it is uploaded (and the one of the Italian trailer, if any);
+// until then the page plays the video files in video/.
+const YOUTUBE = {en: "", it: ""};
+const T = {
+  it: {
+    "nav.story":"Storia","nav.game":"Il gioco","nav.media":"Media","nav.studio":"Studio",
+    "hero.eyebrow":"Paw Software Entertainment presenta",
+    "hero.tag":"Di' a ogni cosa da che parte è il basso.",
+    "hero.sub":"Un puzzle-platformer in pixel art sulla gravità. Il Nucleo si è spezzato, e la chiave di Pip può dire a ogni masso, ogni cascata, ogni nemico da che parte è il basso. A ogni cosa, non a sé stesso.",
+    "hero.demo":"Gioca la demo gratuita","hero.cta":"Guarda il trailer","hero.status":"● In sviluppo — demo gratuita su itch.io",
+    "story.title":"La Storia",
+    "story.p1":"Nel sottosuolo, un mondo intero era costruito attorno al Nucleo: un gigantesco cuore di gravità. Un giorno, il Nucleo si spezzò.",
+    "story.p2":"Le montagne iniziarono a cadere verso il cielo. I mari si raccolsero sui soffitti. Intere città rimasero sospese nel buio. Pip, un piccolo manutentore, stava stringendo un tubo quando la sua chiave inglese cominciò a ronzare.",
+    "story.quote":"Non può camminare sui soffitti. Ma può dire a tutto il resto da che parte è il basso.",
+    "game.title":"Il Gioco",
+    "game.lead":"Uno schermo alla volta, un solo attrezzo: la chiave. Tienila premuta e il mondo si ferma; indica una direzione, lascia, e quello è il basso - per la cosa che hai agganciato.",
+    "feat.1t":"Piega la gravità, non te stesso","feat.1d":"Un masso cade di lato e diventa un gradino. Una cascata cade all'insù. Un acaro viene staccato da terra e finisce sulle spine. Pip resta in piedi.",
+    "feat.2t":"Ogni stanza è un rompicapo","feat.2d":"Ogni schermo è fatto a mano attorno a un'idea: un masso che si ferma solo contro qualcosa, una piastra dove arriva solo un acaro, una porta che tieni aperta col tuo peso, dal soffitto.",
+    "feat.3t":"Rimandalo indietro","feat.3d":"Le torrette sparano proiettili lenti, e anche a un proiettile puoi dire da che parte è il basso: indietro sulla torretta, girato su un bersaglio, giù per un camino, dentro un occhio.",
+    "feat.4t":"Un boss che non colpisci mai","feat.4d":"Il Custode delle Officine è un rompicapo in tre fasi. Niente di quello che fai lo ferisce: gli rivolti contro i suoi colpi, i tuoi massi e il suo stesso peso.",
+    "feat.5t":"Schegge del Nucleo","feat.5d":"Le schegge del Nucleo sono nascoste fuori strada: in stanze accanto al percorso, dietro i rompicapi più difficili, e una dietro un muro che non è un muro.",
+    "feat.6t":"A modo tuo","feat.6d":"In italiano e in inglese, con tastiera o controller (lo schermo nomina i tasti di quello che hai in mano), e, dove niente si muove da solo, un tasto che riprende l'ultima parola.",
+    "tech.px":"Pixel art","tech.indie":"Indie · Sviluppatore singolo",
+    "media.title":"Media","media.lead":"Il trailer e le immagini dal primo capitolo, Le Officine.",
+    "demo.pill":"● Gratis","demo.title":"La demo","demo.cta":"Giocala su itch.io",
+    "demo.p":"Tutto il primo capitolo, Le Officine: le stanze che insegnano la chiave, le Officine e il loro Custode. Giocala nel browser, o scaricala per Windows e Linux. Dicci dove ti sei bloccato: ogni commento aiuta.",
+    "studio.title":"Lo Studio",
+    "studio.p":"Paw Software Entertainment è uno studio indipendente siciliano. Facciamo giochi con il cuore, un pixel — e una zampa — alla volta.",
+    "footer.made":"Fatto con Godot"
+  }
+};
+const TITLE = {en:"Gravem — Tell everything which way is down", it:"Gravem — Di' a ogni cosa da che parte è il basso"};
+const els=[...document.querySelectorAll("[data-i18n]")];
+els.forEach(e=>e.dataset.en=e.innerHTML);
+function trailer(l){
+  const box=document.getElementById("trailer");
+  const id=YOUTUBE[l]||YOUTUBE.en;
+  if(id){
+    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Gravem trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+    return;
+  }
+  const v=box.querySelector("video"), s=v&&v.querySelector("source");
+  if(s&&s.getAttribute("src")!==s.dataset[l]){s.setAttribute("src",s.dataset[l]);v.load()}
+}
+function setLang(l){
+  document.documentElement.lang=l;
+  document.title=TITLE[l]||TITLE.en;
+  els.forEach(e=>{e.innerHTML = l==="en" ? e.dataset.en : (T[l][e.dataset.i18n] ?? e.dataset.en)});
+  document.querySelectorAll(".lang button").forEach(b=>{b.classList.toggle("on",b.dataset.lang===l);b.setAttribute("aria-pressed",b.dataset.lang===l)});
+  trailer(l);
+  try{localStorage.setItem("gravem-lang",l)}catch(_){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+let saved=null; try{saved=localStorage.getItem("gravem-lang")}catch(_){}
+setLang(saved==="it"||saved==="en" ? saved : ((navigator.language||"").startsWith("it") ? "it" : "en"));
+
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
+}else{
+  document.querySelectorAll(".reveal").forEach(e=>e.classList.add("in"));
+}
+</script>
+</body>
+</html>
