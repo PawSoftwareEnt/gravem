@@ -179,9 +179,7 @@
     <h2 class="reveal" data-i18n="media.title">Media</h2>
     <p class="lead reveal" data-i18n="media.lead">The trailer and screenshots from the first chapter, The Works.</p>
     <div class="video reveal" id="trailer">
-      <video controls preload="none" playsinline poster="img/keeper.webp">
-        <source data-en="video/gravem_trailer_en.mp4" data-it="video/gravem_trailer_it.mp4" src="video/gravem_trailer_en.mp4" type="video/mp4">
-      </video>
+      <iframe src="https://www.youtube-nocookie.com/embed/tUFwwe53JB0" title="Gravem trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
     </div>
     <div class="shots">
       <a class="shot reveal" href="img/boulder.webp"><img src="img/boulder_960.webp" width="960" height="540" loading="lazy" decoding="async" alt="A boulder fallen sideways, now a step"></a>
@@ -225,9 +223,9 @@
 </footer>
 
 <script>
-// The YouTube trailer: put its id here once it is uploaded (and the one of the Italian trailer, if any);
-// until then the page plays the video files in video/.
-const YOUTUBE = {en: "", it: ""};
+// The trailer on YouTube (https://youtu.be/tUFwwe53JB0, Dario's upload, 2 December). An Italian one, if it
+// goes up too, gets its id in "it": the page shows it to whoever reads the page in Italian.
+const YOUTUBE = {en: "tUFwwe53JB0", it: ""};
 const T = {
   it: {
     "nav.story":"Storia","nav.game":"Il gioco","nav.media":"Media","nav.studio":"Studio",
@@ -260,14 +258,9 @@ const TITLE = {en:"Gravem — Tell everything which way is down", it:"Gravem —
 const els=[...document.querySelectorAll("[data-i18n]")];
 els.forEach(e=>e.dataset.en=e.innerHTML);
 function trailer(l){
-  const box=document.getElementById("trailer");
-  const id=YOUTUBE[l]||YOUTUBE.en;
-  if(id){
-    box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Gravem trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-    return;
-  }
-  const v=box.querySelector("video"), s=v&&v.querySelector("source");
-  if(s&&s.getAttribute("src")!==s.dataset[l]){s.setAttribute("src",s.dataset[l]);v.load()}
+  const f=document.querySelector("#trailer iframe");
+  const src="https://www.youtube-nocookie.com/embed/"+(YOUTUBE[l]||YOUTUBE.en);
+  if(f&&f.getAttribute("src")!==src)f.setAttribute("src",src);
 }
 function setLang(l){
   document.documentElement.lang=l;
